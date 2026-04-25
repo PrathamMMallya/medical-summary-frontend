@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "http://13.206.84.23/api/$1"
+    },
+    {
+      "source": "/upload/",
+      "destination": "http://13.206.84.23/upload/"
+    },
+    {
+      "source": "/query/",
+      "destination": "http://13.206.84.23/query/"
+    },
+    {
+      "source": "/summarize-user-doc/",
+      "destination": "http://13.206.84.23/summarize-user-doc/"
+    }
+  ]
+}

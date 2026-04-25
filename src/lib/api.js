@@ -2,8 +2,9 @@
 // - In production: VITE_API_URL = http://13.206.84.23:8000
 // - In dev: Vite proxy can still be used if left empty
 
-const API =
-  import.meta.env.VITE_API_URL?.replace(/\/$/, '') || '';
+// IMPORTANT:
+// Leave API as empty string so Vercel proxy works
+const API = '';
 
 /* ------------------ GET APIs ------------------ */
 
