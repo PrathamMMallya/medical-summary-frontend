@@ -1,9 +1,5 @@
-// Base API URL (production-safe)
-// - In production: VITE_API_URL = http://13.206.84.23:8000
-// - In dev: Vite proxy can still be used if left empty
-
-// IMPORTANT:
-// Leave API as empty string so Vercel proxy works
+// Vercel rewrites proxy /api/*, /upload/*, /query/* to EC2 backend
+// So API stays empty — same-origin requests, no CORS issues
 const API = '';
 
 /* ------------------ GET APIs ------------------ */
@@ -91,5 +87,19 @@ export async function clearDatabase() {
   });
 
   if (!res.ok) throw new Error('Clear database failed');
+  return res.json();
+}
+
+/* ------------------ S3 Data Logs ------------------ */
+
+export async function fetchS3Logs(prefix = '', limit = 50) {
+  const res = await fetch(`${API}/api/s3-logs/?prefix=${encodeURIComponent(prefix)}&limit=${limit}`);
+  if (!res.ok) throw new Error('Failed to fetch S3 logs');
+  return res.json();
+}
+
+export async function fetchS3Detail(key) {
+  const res = await fetch(`${API}/api/s3-detail/?key=${encodeURIComponent(key)}`);
+  if (!res.ok) throw new Error('Failed to fetch S3 object');
   return res.json();
 }

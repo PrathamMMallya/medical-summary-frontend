@@ -1,20 +1,13 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
   "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "http://13.206.84.23/api/$1"
-    },
-    {
-      "source": "/upload/",
-      "destination": "http://13.206.84.23/upload/"
-    },
-    {
-      "source": "/query/",
-      "destination": "http://13.206.84.23/query/"
-    },
-    {
-      "source": "/summarize-user-doc/",
-      "destination": "http://13.206.84.23/summarize-user-doc/"
-    }
+    { "source": "/api/:path*", "destination": "http://65.0.81.188:8000/api/:path*" },
+    { "source": "/upload/:path*", "destination": "http://65.0.81.188:8000/upload/:path*" },
+    { "source": "/query/:path*", "destination": "http://65.0.81.188:8000/query/:path*" },
+    { "source": "/summarize-user-doc/:path*", "destination": "http://65.0.81.188:8000/summarize-user-doc/:path*" },
+    { "source": "/clear-database/:path*", "destination": "http://65.0.81.188:8000/clear-database/:path*" },
+    { "source": "/document/:path*", "destination": "http://65.0.81.188:8000/document/:path*" }
   ]
 }
